@@ -1,6 +1,5 @@
-# Exp 7 CRUD Operations on Products Collection using MongoDB
+# Exp 8 CRUD Operations on Products Collection using MongoDB
 
-**Date:**
 
 ## AIM:
 
@@ -66,11 +65,267 @@ Execute all the MongoDB commands, capture the required outputs, commit the compl
 
 ## PROGRAM:
 
-*(Paste the MongoDB commands for performing Create, Read, Update, and Delete operations on the Products collection here.)*
+## Select Database
+
+```javascript
+use mydb
+```
+
+## INSERT - Insert Multiple Products
+
+```javascript
+db.products.insertMany([
+    {
+        _id: 1,
+        name: "Laptop",
+        brand: "Dell",
+        price: 55000,
+        category: "Electronics",
+        stock: 30,
+        tags: ["computer", "technology"]
+    },
+    {
+        _id: 2,
+        name: "Smartphone",
+        brand: "Samsung",
+        price: 30000,
+        category: "Electronics",
+        stock: 50,
+        tags: ["mobile", "android"]
+    },
+    {
+        _id: 3,
+        name: "Headphones",
+        brand: "Sony",
+        price: 2500,
+        category: "Accessories",
+        stock: 100,
+        tags: ["audio", "music"]
+    },
+    {
+        _id: 4,
+        name: "Smartwatch",
+        brand: "Apple",
+        price: 45000,
+        category: "Electronics",
+        stock: 20,
+        tags: ["wearable", "ios"]
+    },
+    {
+        _id: 5,
+        name: "Keyboard",
+        brand: "Logitech",
+        price: 1200,
+        category: "Accessories",
+        stock: 80,
+        tags: ["computer", "typing"]
+    }
+]);
+```
+
+## INSERT - Insert One Product
+
+```javascript
+db.products.insertOne({
+    _id: 6,
+    name: "Tablet",
+    brand: "Lenovo",
+    price: 20000,
+    category: "Electronics",
+    stock: 40,
+    tags: ["mobile", "touch"]
+});
+```
+
+## READ - Display All Products
+
+```javascript
+db.products.find().pretty();
+```
+
+## Comparison Operators
+
+```javascript
+db.products.find({ price: { $lt: 5000 } });
+
+db.products.find({ price: { $gt: 10000 } });
+
+db.products.find({ category: { $ne: "Electronics" } });
+```
+
+## AND Operator
+
+```javascript
+db.products.find({
+    $and: [
+        { category: "Electronics" },
+        { price: { $lt: 50000 } }
+    ]
+});
+```
+
+## OR Operator
+
+```javascript
+db.products.find({
+    $or: [
+        { category: "Accessories" },
+        { price: { $gt: 40000 } }
+    ]
+});
+```
+
+## IN Operator
+
+```javascript
+db.products.find({ tags: { $in: ["computer", "mobile"] } });
+```
+
+## ALL Operator
+
+```javascript
+db.products.find({ tags: { $all: ["audio", "music"] } });
+```
+
+## SIZE Operator
+
+```javascript
+db.products.find({ tags: { $size: 2 } });
+```
+
+## UPDATE - $set
+
+```javascript
+db.products.updateOne(
+    { name: "Laptop" },
+    { $set: { price: 52000 } }
+);
+```
+
+## UPDATE - $inc
+
+```javascript
+db.products.updateOne(
+    { name: "Keyboard" },
+    { $inc: { stock: 10 } }
+);
+```
+
+## UPDATE - $push
+
+```javascript
+db.products.updateOne(
+    { name: "Smartwatch" },
+    { $push: { tags: "premium" } }
+);
+```
+
+## UPDATE - $pull
+
+```javascript
+db.products.updateOne(
+    { name: "Headphones" },
+    { $pull: { tags: "music" } }
+);
+```
+
+## DELETE
+
+```javascript
+db.products.deleteOne({ name: "Keyboard" });
+```
+
+## SORT - Descending Order
+
+```javascript
+db.products.find().sort({ price: -1 });
+```
+
+## SKIP - Skip 2 Products
+
+```javascript
+db.products.find().skip(2);
+```
+
+## REGEX - Names Starting with S
+
+```javascript
+db.products.find({ name: /^S/ });
+```
+
+## AGGREGATION - Total Stock
+
+```javascript
+db.products.aggregate([
+    {
+        $group: {
+            _id: null,
+            totalStock: { $sum: "$stock" }
+        }
+    }
+]);
+```
+
+## AGGREGATION - Count Products Per Category
+
+```javascript
+db.products.aggregate([
+    {
+        $group: {
+            _id: "$category",
+            count: { $sum: 1 }
+        }
+    }
+]);
+```
 
 ## OUTPUT:
 
-*(Paste the execution output showing product insertion, retrieval of documents, updated product information, deletion of a product, and the final Products collection here.)*
+<img width="1445" height="902" alt="image" src="https://github.com/user-attachments/assets/5758223c-1154-4eb1-9296-11db7f4c3cbd" />
+
+
+
+
+
+<img width="487" height="375" alt="image" src="https://github.com/user-attachments/assets/b79ff5d7-4f37-4b7e-918c-e8de1aa401f7" />
+
+
+
+
+
+
+
+<img width="427" height="742" alt="image" src="https://github.com/user-attachments/assets/1f98a677-63ca-4070-b7b6-7484d8829074" />
+
+
+
+
+
+
+<img width="292" height="325" alt="image" src="https://github.com/user-attachments/assets/13892282-47da-455e-ab29-fd180afb23f5" />
+
+
+
+
+
+
+
+<img width="462" height="168" alt="image" src="https://github.com/user-attachments/assets/ed521d73-d553-4710-abce-2e3c684655f2" />
+
+
+
+
+
+
+<img width="635" height="600" alt="image" src="https://github.com/user-attachments/assets/2458b47a-5e04-479c-a24f-dac0018c850c" />
+
+
+
+
+
+
+
+
 
 ## RESULT:
 
